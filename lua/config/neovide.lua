@@ -2,8 +2,8 @@ if not vim.g.neovide then
   return
 end
 
-vim.g.neovide_opacity = 0.45
-vim.g.neovide_normal_opacity = 0.45
+vim.g.neovide_opacity = 0.64
+vim.g.neovide_normal_opacity = 0.64
 
 local FONT_FAMILY = "CommitMono Nerd Font"
 local DEFAULT_FONT_SIZE = 12
