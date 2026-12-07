@@ -29,6 +29,15 @@ vim.o.updatetime = 250
 vim.o.timeoutlen = 400
 vim.o.autoread = true
 
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "TermClose" }, {
+  group = vim.api.nvim_create_augroup("AutoreadChecktime", { clear = true }),
+  callback = function()
+    if vim.fn.mode() ~= "c" then
+      pcall(vim.cmd, "checktime")
+    end
+  end,
+})
+
 vim.o.wildmenu = true
 vim.o.wildmode = "longest:full,full"
 vim.o.wildoptions = "pum"

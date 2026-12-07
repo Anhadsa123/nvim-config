@@ -1,6 +1,24 @@
+local completion_mode = require("config.completion-mode")
+
 vim.api.nvim_create_user_command("Rall", function()
   vim.cmd("bufdo edit!")
 end, { desc = "Force reload all buffers from disk" })
+
+vim.api.nvim_create_user_command("CompletionOn", function()
+  completion_mode.enable()
+end, { desc = "Enable automatic completion" })
+
+vim.api.nvim_create_user_command("CompletionOff", function()
+  completion_mode.disable()
+end, { desc = "Disable automatic completion" })
+
+vim.api.nvim_create_user_command("CompletionToggle", function()
+  completion_mode.toggle()
+end, { desc = "Toggle automatic completion" })
+
+vim.api.nvim_create_user_command("CompletionStatus", function()
+  completion_mode.status()
+end, { desc = "Show completion mode" })
 
 vim.api.nvim_create_user_command("LspInfo", function()
   vim.cmd("checkhealth vim.lsp")

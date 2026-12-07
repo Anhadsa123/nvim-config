@@ -1,3 +1,5 @@
+local completion_mode = require("config.completion-mode")
+
 return {
   {
     "saghen/blink.cmp",
@@ -15,12 +17,20 @@ return {
         nerd_font_variant = "mono",
       },
       completion = {
-        menu = { auto_show = true },
+        menu = {
+          auto_show = function()
+            return completion_mode.is_auto()
+          end,
+        },
         documentation = {
           auto_show = true,
           auto_show_delay_ms = 300,
         },
-        ghost_text = { enabled = true },
+        ghost_text = {
+          enabled = function()
+            return completion_mode.is_auto()
+          end,
+        },
       },
       signature = { enabled = true },
       sources = {

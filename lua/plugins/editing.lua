@@ -10,10 +10,10 @@ return {
   },
 
   {
-    "diegok/live-autoread.nvim",
+    "diogo464/hotreload.nvim",
     event = "VeryLazy",
-    config = function()
-      require("live-autoread").setup()
-    end,
+    opts = {
+      silent = true,
+    },
   },
 }

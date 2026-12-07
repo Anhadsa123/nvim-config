@@ -1,6 +1,7 @@
 vim.keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Write file" })
 vim.keymap.set("n", "<leader>q", "<cmd>q<cr>", { desc = "Quit" })
 vim.keymap.set("n", "<leader>ra", "<cmd>bufdo checktime<CR>", { desc = "Reload changed buffers" })
+vim.keymap.set("n", "<leader>ac", "<cmd>CompletionToggle<cr>", { desc = "Toggle automatic completion" })
 
 vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Window left" })
 vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Window down" })
