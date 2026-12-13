@@ -51,3 +51,18 @@ end, {})
 vim.api.nvim_create_user_command("FontMonitor", function()
   set_font_size(17)
 end, {})
+
+if vim.g.neovide then
+    vim.opt.clipboard = "unnamedplus"
+
+    -- Copy to system clipboard in Visual mode with Ctrl+C
+    vim.keymap.set('v', '<C-c>', '"+y')
+
+    -- Paste from system clipboard in Insert mode with Ctrl+V
+    vim.keymap.set('i', '<C-v>', '<C-r>+')
+
+    -- Paste from system clipboard in Command mode with Ctrl+V
+    vim.keymap.set('c', '<C-v>', '<C-r>+')
+end
+
+
