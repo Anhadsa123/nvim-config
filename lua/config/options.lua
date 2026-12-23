@@ -1,4 +1,4 @@
-vim.env.PATH = vim.fn.expand("~/.local/bin") .. ":" .. vim.env.PATH
+vim.env.PATH = vim.fn.expand("~/.elan/bin") .. ":" .. vim.fn.expand("~/.local/bin") .. ":" .. vim.env.PATH
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
